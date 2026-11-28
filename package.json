@@ -1,0 +1,18 @@
+{
+  "name": "molinete",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "dev:web": "pnpm --filter web run dev",
+    "dev:api": "pnpm --filter api run dev",
+    "build": "pnpm -r run build",
+    "lint": "pnpm -r run lint",
+    "anchor:build": "cd apps/contracts && anchor build",
+    "anchor:test": "cd apps/contracts && anchor test"
+  },
+  "engines": {
+    "node": ">=20.18"
+  }
+}

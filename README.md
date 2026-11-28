@@ -22,5 +22,40 @@ Proyecto desarrollado para la **Dev3pack Global Hackathon (27–29 Noviembre 202
 - 📄 [Propuesta Estratégica y Relevamiento de Antecedentes (Markdown)](./docs/INVESTIGACION_Y_PROPUESTA.md)
 - 📑 [Dossier Ejecutivo y Matriz Competitiva (PDF)](./docs/PROPUESTA_MOLINETE_SOLANA.pdf)
 
+## 🏗️ Estructura del monorepo
+
+Monorepo con pnpm workspaces. Todo el código vive en `apps/`:
+
+```
+apps/
+  web/        Frontend Next.js 16 (App Router, Tailwind, Turbopack)
+  api/        Backend Hono + TypeScript (Node), corre en :3001
+  contracts/  Programas Anchor 1.2 (Rust, tests con LiteSVM)
+```
+
+### Requisitos
+
+- Node.js >= 20.18 y pnpm 12
+- Solana CLI 4.1.x (`sh -c "$(curl -sSfL https://release.anza.xyz/v4.1.2/install)"`)
+- Anchor CLI vía avm (`cargo install --git https://github.com/otter-sec/anchor avm --force --locked && avm install latest && avm use latest`)
+- Los binarios quedan en `~/.local/share/solana/install/active_release/bin` y `~/.cargo/bin`; agregarlos al `PATH`.
+
+### Comandos
+
+```bash
+pnpm install          # instalar dependencias del workspace
+pnpm dev              # web + api en paralelo
+pnpm dev:web          # solo Next.js en http://localhost:3000
+pnpm dev:api          # solo Hono API en http://localhost:3001
+pnpm build            # build de web y typecheck de api
+pnpm lint             # lint/typecheck de web y api
+
+cd apps/contracts
+anchor build          # compilar el programa (usa NO_DNA=1 desde agentes)
+anchor test           # tests LiteSVM (cargo test)
+```
+
+Las skills de Solana para agentes están en `.agents/skills/` (ver `skills-lock.json`).
+
 ## 📜 Licencia
 Open Source — MIT License.
