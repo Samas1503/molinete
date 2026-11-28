@@ -1,0 +1,40 @@
+{
+  "version": 2,
+  "skills": {
+    "metaplex": {
+      "source": "metaplex-foundation/skill",
+      "commit": "23a17cbe848c0e38aa29ae565fabdcf8fdce7d4b",
+      "sourceType": "github",
+      "skillPath": "skills/metaplex/SKILL.md",
+      "computedHash": "7c9521484a4e798f89c3f05c32889a1c80b28644cfa0c522327e93aa69e75241"
+    },
+    "solana": {
+      "source": "quicknode/solana-finance-claude-plugin",
+      "commit": "829845d13f307421f9dc33694252b41e424cf132",
+      "sourceType": "github",
+      "skillPath": "skills/solana/SKILL.md",
+      "computedHash": "8a8ad561f41cfdc4558afd85288bf070bda19af457248d4a3651a759c093177e"
+    },
+    "solana-dev": {
+      "source": "solana-foundation/solana-dev-skill",
+      "commit": "c9da2624cc6baca5c8c2123ea50d92ef19f1c917",
+      "sourceType": "github",
+      "skillPath": "skills/solana-dev/SKILL.md",
+      "computedHash": "0f3eb0a58a81d12e9848dd805f1eaffa2783d14db9430aee571598e4b693fff9"
+    },
+    "solana-kit": {
+      "source": "sendaifun/skills",
+      "commit": "06b36b8b420e705ffd57b29e463f01093959d8d4",
+      "sourceType": "github",
+      "skillPath": "skills/solana-kit/SKILL.md",
+      "computedHash": "671666aab54c096b4290d657e67c35e4cf853a70ca578fb7814073b424dcad21"
+    },
+    "vulnhunter": {
+      "source": "sendaifun/skills",
+      "commit": "06b36b8b420e705ffd57b29e463f01093959d8d4",
+      "sourceType": "github",
+      "skillPath": "skills/vulnhunter/SKILL.md",
+      "computedHash": "36f783f05870a63392641c78f5d1730886fc3737a62943cf89517c7eb94595cd"
+    }
+  }
+}
