@@ -24,6 +24,7 @@ Proyecto desarrollado para la **Dev3pack Global Hackathon (27–29 Noviembre 202
 - 🧩 [Features: alcance, tareas y decisiones](./docs/features/README.md)
 - 📖 [Glosario del dominio](./GLOSSARY.md)
 - 🧩 [Decisiones del MVP (borrador para discutir)](./docs/DECISIONES_MVP.md)
+- ⚖️ [Análisis crítico por debate multi-modelo](./docs/ANALISIS_DEBATE.md)
 
 ## 🏗️ Estructura del monorepo
 
