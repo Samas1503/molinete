@@ -8,13 +8,6 @@
       "skillPath": "skills/metaplex/SKILL.md",
       "computedHash": "7c9521484a4e798f89c3f05c32889a1c80b28644cfa0c522327e93aa69e75241"
     },
-    "solana": {
-      "source": "quicknode/solana-finance-claude-plugin",
-      "commit": "829845d13f307421f9dc33694252b41e424cf132",
-      "sourceType": "github",
-      "skillPath": "skills/solana/SKILL.md",
-      "computedHash": "8a8ad561f41cfdc4558afd85288bf070bda19af457248d4a3651a759c093177e"
-    },
     "solana-dev": {
       "source": "solana-foundation/solana-dev-skill",
       "commit": "c9da2624cc6baca5c8c2123ea50d92ef19f1c917",
