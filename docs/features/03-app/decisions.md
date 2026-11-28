@@ -5,7 +5,8 @@
 ### D1. Wallet propia del Attendee
 
 **Decisión:** Phantom, Solflare o Backpack por Wallet Standard.
-**Por qué:** firma tanto las transacciones del programa como el **Dynamic QR**, y la misma wallet inicia sesión en Pollar.
+**Por qué:** firma las transacciones del programa y la autorización de la **Session Key**, y la misma wallet inicia sesión en Pollar.
+**Nota:** se conecta por Wallet Standard con `@solana/kit`, no con `@solana/wallet-adapter`, que la guía de `solana-dev` desaconseja para proyectos nuevos. Responde la pregunta de stack de `DECISIONES_MVP.md`.
 **Descartado:** login de Pollar con email o Google. Es mejor para público no cripto, pero la documentación de Pollar solo ofrece `sendPayment` para esa wallet en Solana, no firma de transacciones arbitrarias, así que no está claro que pueda usar el programa. No se probó.
 
 ### D2. Supabase solo para el catálogo

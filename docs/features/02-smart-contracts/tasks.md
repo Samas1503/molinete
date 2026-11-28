@@ -23,22 +23,23 @@ NO_DNA=1 anchor test
 - [ ] `buy_ticket`.
 - [ ] Tests: compra feliz, cupo agotado, saldo insuficiente.
 
-## H2. Check-in
+## H2. Check-in con Session Key
 
-- [ ] Definir el mensaje del **Dynamic QR** (dirección del **Ticket** y marca de tiempo).
-- [ ] `check_in` con verificación de la instrucción Ed25519.
-- [ ] Tests: firma vigente, firma vencida, firma de otro dueño, segundo **Check-in**, wallet de puerta no autorizada.
+- [ ] Definir los dos mensajes: la autorización de la **Session Key** (clave, **Ticket**, vencimiento) y el del **Dynamic QR** (**Ticket**, marca de tiempo).
+- [ ] `check_in` con verificación de las dos instrucciones Ed25519.
+- [ ] Tests: caso feliz, QR vencido, autorización vencida, autorización de un dueño anterior, QR firmado por otra clave, segundo **Check-in**, wallet de puerta no autorizada.
 - [ ] Medir el desfase entre el reloj de devnet y el del dispositivo y fijar la tolerancia.
 
 ## H3. Cierre
 
-- [ ] `settle_event`, `cancel_event`, `claim_refund`.
-- [ ] Tests: liquidar antes de fecha, liquidar cancelado, **Refund** con **Event** activo, doble **Refund**.
+- [ ] Fijar X, el plazo en horas después de la fecha (pregunta abierta del equipo).
+- [ ] `settle_event`, `cancel_event`, `claim_refund` con sus dos vías.
+- [ ] Tests: liquidar antes de fecha, sin **Check-ins**, cancelado y fuera de plazo; **Refund** con **Event** activo, tras cancelación, tras vencimiento, con **Event** liquidado y por duplicado.
 
 ## H4. Resale
 
 - [ ] `list_resale`, `buy_resale`, `cancel_listing`.
-- [ ] Tests: precio sobre el tope, compra feliz con royalty, firma anterior inválida después de la **Resale**.
+- [ ] Tests: precio sobre el tope, compra feliz con royalty, **Check-in** con la autorización del vendedor rechazado después de la **Resale**.
 
 ## H5. Bar Cashless
 
@@ -52,13 +53,7 @@ NO_DNA=1 anchor test
 - [ ] Desplegar en devnet y fijar la dirección en `Anchor.toml` y en `declare_id!`. Requiere tu aprobación explícita: es una transacción con una wallet tuya.
 - [ ] Generar el cliente TypeScript con Codama a partir del IDL, para `apps/web`.
 
-## H6. Weather Insurance
-
-- [ ] Prima opcional en `buy_ticket` y pool del **Event**.
-- [ ] `trigger_weather` y `claim_insurance`.
-- [ ] Tests: cobro feliz, cobro sin alerta, cobro sin seguro, doble cobro.
-
-## H7. Yield real
+## H6. Yield real
 
 - [ ] Probar a mano un depósito y un rescate en un reserve de Kamino en devnet con el USDC de Circle. Si falla, saltar a la última tarea.
 - [ ] CPI de depósito al comprar y de rescate al liquidar y reembolsar.
@@ -69,3 +64,8 @@ NO_DNA=1 anchor test
 ## Cierre de la feature
 
 - [ ] Pasar la lista de `security.md` y la skill `vulnhunter` sobre el programa.
+
+## Stretch
+
+- [ ] Postergación de fecha (`reschedule_event`) con ventana de reembolso voluntario y límites.
+- [ ] Adelanto con garantía.

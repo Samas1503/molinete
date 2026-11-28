@@ -14,11 +14,11 @@ La interfaz con la que **Attendee**, puerta, barra y **Organizer** usan el progr
 | Ruta | Quién | Qué hace |
 |---|---|---|
 | `/eventos` | **Attendee** | Catálogo de **Events**, con búsqueda por texto y **Voice Search** |
-| `/eventos/[id]` | **Attendee** | Detalle, cupo restante leído de la cadena, compra con **Weather Insurance** opcional, **Tickets** en **Resale** |
-| `/mis-tickets` | **Attendee** | Sus **Tickets**: mostrar **Dynamic QR**, publicar **Resale**, pedir **Refund**, cobrar seguro. Su **Bar Cashless**: saldo, recarga, pagar, retirar |
+| `/eventos/[id]` | **Attendee** | Detalle, cupo restante leído de la cadena, compra, **Tickets** en **Resale** |
+| `/mis-tickets` | **Attendee** | Sus **Tickets**: mostrar **Dynamic QR**, publicar **Resale**, pedir **Refund**. Su **Bar Cashless**: saldo, recarga, pagar, retirar |
 | `/puerta` | Puerta | Escanea el **Dynamic QR** con la cámara y envía el **Check-in** |
 | `/barra` | Barra | Carga un importe y muestra un QR de cobro |
-| `/organizador` | **Organizer** | Crear **Events**, fondear **Organizer Bonus**, liquidar, cancelar, declarar alerta climática |
+| `/organizador` | **Organizer** | Crear **Events**, fondear **Organizer Bonus**, liquidar, cancelar |
 
 ## Alcance MVP
 
@@ -31,12 +31,12 @@ La interfaz con la que **Attendee**, puerta, barra y **Organizer** usan el progr
 ### Attendee
 
 - Ver el catálogo y el detalle de un **Event**.
-- Comprar un **Ticket**, con o sin **Weather Insurance**. Si no tiene USDC, se le ofrece el **On-ramp** (feature 4b).
-- Mostrar el **Dynamic QR**: firma una vez y el código vale 30 segundos, con cuenta regresiva.
+- Comprar un **Ticket**. Si no tiene USDC, se le ofrece el **On-ramp** (feature 4b).
+- Mostrar el **Dynamic QR**: la primera vez autoriza una **Session Key** para ese **Ticket** con una sola firma; desde ahí el código se renueva solo cada 30 segundos, con cuenta regresiva.
 - Publicar y cancelar una **Resale**; comprar una **Resale**. Un precio sobre el tope se rechaza y el rechazo se ve.
 - Pagar en barra: escanea el QR de cobro, ve el importe y firma.
 - Retirar el saldo de **Bar Cashless**, y luego **Off-ramp** opcional (feature 4b).
-- Pedir **Refund** y cobrar el seguro cuando corresponde.
+- Pedir **Refund** cuando el **Event** se canceló o venció sin liquidarse.
 - Ver su cashback separado en **Yield Cashback** y **Organizer Bonus**.
 
 ### Puerta
@@ -49,8 +49,8 @@ La interfaz con la que **Attendee**, puerta, barra y **Organizer** usan el progr
 
 ### Organizer
 
-- Formulario para crear un **Event**: datos de catálogo (nombre, descripción, imagen, fecha) y parámetros de cadena (cupo, precio, tope de **Resale**, bonus, seguro, wallet de puerta).
-- Acciones sobre sus **Events**: fondear bonus, liquidar, cancelar, declarar alerta.
+- Formulario para crear un **Event**: datos de catálogo (nombre, descripción, imagen, fecha) y parámetros de cadena (cupo, precio, tope de **Resale**, bonus, wallet de puerta).
+- Acciones sobre sus **Events**: fondear bonus, liquidar, cancelar.
 - Ver vendidos, ingresados y saldo del **Escrow Vault**, leídos de la cadena.
 
 ### API
@@ -74,14 +74,16 @@ La interfaz con la que **Attendee**, puerta, barra y **Organizer** usan el progr
 
 Son los pasos del guion, ejecutados en devnet contra el programa desplegado:
 
-1. Un **Attendee** compra un **Ticket** con seguro y el saldo del **Escrow Vault** sube por el precio; la wallet del **Organizer** no recibe nada.
+1. Un **Attendee** compra un **Ticket** y el saldo del **Escrow Vault** sube por el precio; la wallet del **Organizer** no recibe nada.
 2. Publicar una **Resale** a +50% muestra el rechazo del programa. A +10% se concreta y el **Ticket** aparece en `/mis-tickets` del comprador.
-3. En `/puerta`, una captura de un QR de más de 30 segundos rebota. El QR del dueño anterior a la **Resale** rebota. El QR vigente aprueba y acredita cashback.
+3. El **Dynamic QR** se renueva solo, sin pedir otra firma. En `/puerta`, una captura de un QR de más de 30 segundos rebota. El QR del dueño anterior a la **Resale** rebota. El QR vigente aprueba y acredita cashback.
 4. El **Attendee** paga un consumo escaneando el QR de `/barra` y retira el resto.
-5. En un segundo **Event**, el **Organizer** declara la alerta y cancela; el **Attendee** recibe **Refund** e indemnización.
+5. En un segundo **Event**, el **Organizer** cancela y el **Attendee** recibe el **Refund** completo.
 6. `pnpm lint` y `pnpm build` pasan, y web y API están publicadas en Vercel.
 
 ## Riesgos
+
+- **Session Key en el navegador.** Si el **Attendee** cambia de dispositivo o borra los datos del navegador, pierde la clave y tiene que autorizar una nueva. Hay que contemplarlo en la pantalla del QR.
 
 - **Cámara en el celular.** El navegador solo da acceso a la cámara en HTTPS: hay que probar `/puerta` y el pago de barra en la URL publicada, no solo en local.
 - **Versión de transacción.** La guía de `solana-dev` usa transacciones v1 por defecto, pero una wallet que no las soporte rechaza la firma. Hay que comprobarlo en la wallet de la demo y, si hace falta, usar v0.

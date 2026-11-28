@@ -37,8 +37,12 @@ _Avoid_: yield simulado, cashback extra, promo
 ## Acceso y consumo
 
 **Dynamic QR**:
-Código QR firmado criptográficamente por la wallet del dueño actual del **Ticket**, que expira cada 30 segundos. Una captura de pantalla es inválida.
+Código QR que prueba que quien lo muestra es el dueño actual del **Ticket**. Se renueva solo cada 30 segundos mediante una **Session Key**; una captura de pantalla es inválida.
 _Avoid_: QR, QR estático, código
+
+**Session Key**:
+Clave temporal del dispositivo del **Attendee**, autorizada una sola vez por su wallet para un **Ticket**, que emite cada **Dynamic QR**. Deja de valer si el **Ticket** cambia de dueño.
+_Avoid_: clave temporal, clave de sesión, delegación
 
 **Check-in**:
 Acto único e irreversible de ingreso al **Event** validando el **Dynamic QR** contra el dueño actual del **Ticket**. Habilita el **Yield Cashback**.
@@ -55,7 +59,7 @@ Transferencia de un **Ticket** entre **Attendees** en una sola transacción ató
 _Avoid_: reventa, secondary market, scalping
 
 **Refund**:
-Devolución del 100% del precio del **Ticket** al **Attendee** cuando el **Event** se cancela. Instantáneo, sin trámites.
+Devolución del 100% del precio del **Ticket** al **Attendee** cuando el **Event** se cancela o vence sin haberse liquidado. Instantáneo, sin trámites.
 _Avoid_: reembolso, devolución, chargeback
 
 **Weather Insurance**:

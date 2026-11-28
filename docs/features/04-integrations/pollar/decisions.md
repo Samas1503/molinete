@@ -11,7 +11,7 @@
 ### D2. Wallet propia, no la de Pollar
 
 **Decisión:** el **Attendee** inicia sesión en Pollar con su propia wallet.
-**Por qué:** la misma wallet firma las transacciones del programa y el **Dynamic QR** (ver feature 3, D1).
+**Por qué:** la misma wallet firma las transacciones del programa y autoriza la **Session Key** (ver feature 3, D1).
 
 ### D3. Modo Test con Pollar Sandbox
 

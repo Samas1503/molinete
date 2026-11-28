@@ -27,12 +27,13 @@ Antes de escribir código Next.js, leer la guía correspondiente en `apps/web/no
 ## Attendee
 
 - [ ] `/eventos`: catálogo con búsqueda por texto.
-- [ ] `/eventos/[id]`: detalle con cupo leído de la cadena y compra con seguro opcional.
+- [ ] `/eventos/[id]`: detalle con cupo leído de la cadena y compra.
 - [ ] `/mis-tickets`: listado de **Tickets** del **Attendee**.
-- [ ] **Dynamic QR**: firma, QR y cuenta regresiva de 30 segundos.
+- [ ] **Session Key**: generarla en el dispositivo, pedir la firma de autorización una vez por **Ticket** y guardarla.
+- [ ] **Dynamic QR**: renovación automática cada 30 segundos con cuenta regresiva, y reautorización si falta la clave.
 - [ ] **Resale**: publicar, cancelar, comprar; mostrar el rechazo por tope.
 - [ ] **Bar Cashless**: saldo desglosado, recarga, pago escaneando el QR de cobro, retiro.
-- [ ] **Refund** y cobro del seguro.
+- [ ] **Refund**, por cancelación y por vencimiento.
 
 ## Puerta y barra
 
@@ -44,7 +45,7 @@ Antes de escribir código Next.js, leer la guía correspondiente en `apps/web/no
 ## Organizer
 
 - [ ] `/organizador`: formulario de creación (transacción y luego registro en la API, con reintento).
-- [ ] Acciones: fondear bonus, liquidar, cancelar, declarar alerta.
+- [ ] Acciones: fondear bonus, liquidar, cancelar.
 - [ ] Indicadores leídos de la cadena: vendidos, ingresados, saldo del **Escrow Vault**.
 
 ## Cierre de la feature

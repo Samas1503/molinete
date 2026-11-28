@@ -6,7 +6,7 @@ Antes de escribir código Next.js, leer la guía correspondiente en `apps/web/no
 - [ ] Definir la paleta y la tipografía en `globals.css` (Tailwind 4).
 - [ ] Hero con botón a `/eventos`.
 - [ ] Sección "El problema" con los tres casos y sus cifras.
-- [ ] Sección "Cómo funciona" con los cinco pilares.
+- [ ] Sección "Cómo funciona" con los cuatro pilares.
 - [ ] Tabla de comparación.
 - [ ] Cierre con botón y aviso de devnet.
 - [ ] Revisar en 360 px y en escritorio.
