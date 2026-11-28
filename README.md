@@ -21,6 +21,8 @@ Proyecto desarrollado para la **Dev3pack Global Hackathon (27–29 Noviembre 202
 ## 📚 Documentación e Investigación
 - 📄 [Propuesta Estratégica y Relevamiento de Antecedentes (Markdown)](./docs/INVESTIGACION_Y_PROPUESTA.md)
 - 📑 [Dossier Ejecutivo y Matriz Competitiva (PDF)](./docs/PROPUESTA_MOLINETE_SOLANA.pdf)
+- 🧩 [Features: alcance, tareas y decisiones](./docs/features/README.md)
+- 📖 [Glosario del dominio](./GLOSSARY.md)
 - 🧩 [Decisiones del MVP (borrador para discutir)](./docs/DECISIONES_MVP.md)
 
 ## 🏗️ Estructura del monorepo
